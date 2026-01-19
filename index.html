@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To'liq Veb Dasturlash Kursi - Darslar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==================== ASOSIY STILLAR ==================== */
+        :root {
+            --primary: #2d3436;
+            --secondary: #0984e3;
+            --accent: #00b894;
+            --danger: #d63031;
+            --warning: #fdcb6e;
+            --dark: #2d3436;
+            --light: #f8f9fa;
+            --gray: #636e72;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        /* ==================== ANIMATSIYALAR ==================== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        @keyframes progress {
+            from { width: 0; }
+            to { width: var(--progress); }
+        }
+        
+        /* ==================== HEADER ==================== */
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            animation: fadeIn 1s;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: #00b894;
+            animation: pulse 2s infinite;
+        }
+        
+        .typewriter-text {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid white;
+            animation: typewriter 3s steps(30) 1s 1 normal both,
+                       blink 0.75s step-end infinite;
+        }
+        
+        /* ==================== KURSLAR MENYUSI ==================== */
+        .courses-menu {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .course-btn {
+            padding: 12px 25px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .course-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        
+        .course-btn.active {
+            background: #0984e3;
+            box-shadow: 0 5px 15px rgba(9, 132, 227, 0.4);
+        }
+        
+        /* ==================== DARSLAR KONTEYNERI ==================== */
+        .courses-container {
+            margin-top: 140px;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .course-section {
+            display: none;
+            animation: fadeIn 0.8s;
+        }
+        
+        .course-section.active {
+            display: block;
+        }
+        
+        /* ==================== DARS KARTALARI ==================== */
+        .lesson-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .lesson-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            animation: slideInLeft 0.6s forwards;
+            opacity: 0;
+        }
+        
+        .lesson-card:nth-child(even) {
+            animation: slideInRight 0.6s forwards;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .lesson-number {
+            background: #0984e3;
+            color: white;
+            padding: 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .lesson-content {
+            padding: 25px;
+        }
+        
+        .lesson-title {
+            color: #2d3436;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .lesson-description {
+            color: #636e72;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        /* ==================== KOD BLOKLARI ==================== */
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        .code-block::before {
+            content: attr(data-language);
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+        }
+        
+        .html-tag { color: #e06c75; }
+        .html-attr { color: #d19a66; }
+        .html-value { color: #98c379; }
+        .css-prop { color: #61afef; }
+        .css-value { color: #56b6c2; }
+        .js-keyword { color: #c678dd; }
+        .js-string { color: #98c379; }
+        .js-function { color: #61afef; }
+        .js-comment { color: #5c6370; }
+        
+        /* ==================== AMALIY MASHQLAR ==================== */
+        .practice-area {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid #00b894;
+        }
+        
+        .practice-title {
+            color: #2d3436;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .practice-title i {
+            color: #00b894;
+        }
+        
+        .interactive-demo {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 2px dashed #dee2e6;
+        }
+        
+        /* ==================== PROGRESS BAR ==================== */
+        .progress-container {
+            background: #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #dee2e6;
+            border-radius: 5px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00b894, #0984e3);
+            border-radius: 5px;
+            width: 0%;
+            animation: progress 1s ease-out forwards;
+        }
+        
+        /* ==================== TEZTEST ==================== */
+        .quiz-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-question {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #2d3436;
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .quiz-option {
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-option:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .quiz-option.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-section h3 {
+            color: #00b894;
+            margin-bottom: 20px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #adb5bd;
+        }
+        
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .lesson-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .courses-menu {
+                flex-direction: column;
+            }
+            
+            .course-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .courses-container {
+                margin-top: 180px;
+            }
+        }
+        
+        /* ==================== MAXSUS ELEMENTLAR ==================== */
+        .tip-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .next-lesson-btn {
+            display: inline-block;
+            background: #00b894;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .next-lesson-btn:hover {
+            background: #00a085;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span class="typewriter-text">Veb Dasturlash Kursi</span>
+                </div>
+                <div class="progress-container">
+                    <div>Progress: <span id="progressPercent">0%</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- KURSLAR MENYUSI -->
+            <div class="courses-menu">
+                <button class="course-btn active" data-course="html">
+                    <i class="fab fa-html5"></i> HTML Darslari
+                </button>
+                <button class="course-btn" data-course="css">
+                    <i class="fab fa-css3-alt"></i> CSS Darslari
+                </button>
+                <button class="course-btn" data-course="js">
+                    <i class="fab fa-js-square"></i> JavaScript Darslari
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- DARSLAR KONTEYNERI -->
+    <main class="container courses-container">
+        <!-- HTML DARSLARI -->
+        <section id="html-course" class="course-section active">
+            <h1 style="color: white; margin-bottom: 30px; font-size: 2.5rem;">
+                <i class="fab fa-html5"></i> HTML Darslari - 10 Dars
+            </h1>
+            
+            <!-- DARS 1 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 1</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="html-1"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">HTML nima? Asosiy tushunchalar</h3>
+                    <p class="lesson-description">
+                        HTML - HyperText Markup Language (Gipermatn belgilash tili). 
+                        Bu veb-sahifalarning asosiy qurilishi. HTML teglar yordamida ishlaydi.
+                    </p>
+                    
+                    <div class="code-block" data-language="HTML">
+&lt;!DOCTYPE html&gt;<br>
+&lt;<span class="html-tag">html</span> <span class="html-attr">lang</span>=<span class="html-value">"uz"</span>&gt;<br>
+&lt;<span class="html-tag">head</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">title</span>&gt;Mening birinchi sahifam&lt;/<span class="html-tag">title</span>&gt;<br>
+&lt;/<span class="html-tag">head</span>&gt;<br>
+&lt;<span class="html-tag">body</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">h1</span>&gt;Salom Dunyo!&lt;/<span class="html-tag">h1</span>&gt;<br>
+&lt;/<span class="html-tag">body</span>&gt;<br>
+&lt;/<span class="html-tag">html</span>&gt;
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>Yuqoridagi kodni yozing va brauzerda oching.</p>
+                        <div class="interactive-demo">
+                            <h3 style="color: #e44d26;">Natijani ko'ring:</h3>
+                            <div style="background: white; padding: 20px; border: 1px solid #ddd; margin-top: 10px;">
+                                <h1 style="margin: 0;">Salom Dunyo!</h1>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <strong>💡 Maslahat:</strong> HTML fayllar .html kengaytmasi bilan saqlanadi.
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('html-1')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 2 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 2</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="html-2"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Sarlavha va Paragraf teglari</h3>
+                    <p class="lesson-description">
+                        HTML da 6 ta sarlavha teglari mavjud: h1-h6. p tegi esa paragraflar uchun.
+                    </p>
+                    
+                    <div class="code-block" data-language="HTML">
+&lt;<span class="html-tag">h1</span>&gt;Asosiy sarlavha (Eng katta)&lt;/<span class="html-tag">h1</span>&gt;<br>
+&lt;<span class="html-tag">h2</span>&gt;Ikkinchi darajali&lt;/<span class="html-tag">h2</span>&gt;<br>
+&lt;<span class="html-tag">h3</span>&gt;Uchinchi darajali&lt;/<span class="html-tag">h3</span>&gt;<br>
+&lt;<span class="html-tag">h4</span>&gt;To'rtinchi darajali&lt;/<span class="html-tag">h4</span>&gt;<br>
+&lt;<span class="html-tag">h5</span>&gt;Beshinchi darajali&lt;/<span class="html-tag">h5</span>&gt;<br>
+&lt;<span class="html-tag">h6</span>&gt;Oltinchi darajali (Eng kichik)&lt;/<span class="html-tag">h6</span>&gt;<br><br>
+&lt;<span class="html-tag">p</span>&gt;Bu oddiy paragraf.&lt;/<span class="html-tag">p</span>&gt;<br>
+&lt;<span class="html-tag">p</span>&gt;Bu ikkinchi paragraf.&lt;/<span class="html-tag">p</span>&gt;
+                    </div>
+                    
+                    <div class="quiz-container">
+                        <h4 class="practice-title"><i class="fas fa-question-circle"></i> Test</h4>
+                        <p class="quiz-question">Qaysi sarlavha tegi eng katta?</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, 'correct')">h1</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">h6</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">h3</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">p</div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('html-2')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 3 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 3</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="html-3"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Havolalar va Rasmlar</h3>
+                    <p class="lesson-description">
+                        a tegi havolalar uchun, img tegi esa rasmlar uchun ishlatiladi.
+                    </p>
+                    
+                    <div class="code-block" data-language="HTML">
+<span class="js-comment">&lt;!-- Havola (link) --&gt;</span><br>
+&lt;<span class="html-tag">a</span> <span class="html-attr">href</span>=<span class="html-value">"https://google.com"</span> 
+   <span class="html-attr">target</span>=<span class="html-value">"_blank"</span>&gt;<br>
+&nbsp;&nbsp;Google'ga o'tish<br>
+&lt;/<span class="html-tag">a</span>&gt;<br><br>
+
+<span class="js-comment">&lt;!-- Rasm --&gt;</span><br>
+&lt;<span class="html-tag">img</span> <span class="html-attr">src</span>=<span class="html-value">"rasm.jpg"</span> 
+     <span class="html-attr">alt</span>=<span class="html-value">"Tavsif"</span> 
+     <span class="html-attr">width</span>=<span class="html-value">"300"</span>&gt;
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>Quyidagi havola va rasmni yarating:</p>
+                        <div class="interactive-demo">
+                            <a href="#" style="color: #0984e3; text-decoration: none; margin-right: 20px;">
+                                Namuna havola
+                            </a>
+                            <div style="width: 100px; height: 100px; background: #636e72; display: inline-block; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <strong>💡 Maslahat:</strong> img tegi yopuvchi teg talab qilmaydi.
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('html-3')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 4 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 4</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="html-4"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Ro'yxatlar (Lists)</h3>
+                    <p class="lesson-description">
+                        Tartibli (ol) va tartibsiz (ul) ro'yxatlar.
+                    </p>
+                    
+                    <div class="code-block" data-language="HTML">
+<span class="js-comment">&lt;!-- Tartibsiz ro'yxat --&gt;</span><br>
+&lt;<span class="html-tag">ul</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">li</span>&gt;Olma&lt;/<span class="html-tag">li</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">li</span>&gt;Nok&lt;/<span class="html-tag">li</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">li</span>&gt;Banan&lt;/<span class="html-tag">li</span>&gt;<br>
+&lt;/<span class="html-tag">ul</span>&gt;<br><br>
+
+<span class="js-comment">&lt;!-- Tartibli ro'yxat --&gt;</span><br>
+&lt;<span class="html-tag">ol</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">li</span>&gt;Birinchi qadam&lt;/<span class="html-tag">li</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">li</span>&gt;Ikkinchi qadam&lt;/<span class="html-tag">li</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">li</span>&gt;Uchinchi qadam&lt;/<span class="html-tag">li</span>&gt;<br>
+&lt;/<span class="html-tag">ol</span>&gt;
+                    </div>
+                    
+                    <div class="quiz-container">
+                        <h4 class="practice-title"><i class="fas fa-question-circle"></i> Test</h4>
+                        <p class="quiz-question">Qaysi ro'yxatda elementlar raqamlanadi?</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">ul</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'correct')">ol</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">li</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">div</div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('html-4')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 5 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 5</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="html-5"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Jadvallar (Tables)</h3>
+                    <p class="lesson-description">
+                        Ma'lumotlarni jadval shaklida taqdim etish.
+                    </p>
+                    
+                    <div class="code-block" data-language="HTML">
+&lt;<span class="html-tag">table</span> <span class="html-attr">border</span>=<span class="html-value">"1"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">tr</span>&gt; <span class="js-comment">&lt;!-- Table Row --&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="html-tag">th</span>&gt;Ism&lt;/<span class="html-tag">th</span>&gt; <span class="js-comment">&lt;!-- Table Header --&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="html-tag">th</span>&gt;Yosh&lt;/<span class="html-tag">th</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="html-tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">tr</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="html-tag">td</span>&gt;Ali&lt;/<span class="html-tag">td</span>&gt; <span class="js-comment">&lt;!-- Table Data --&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="html-tag">td</span>&gt;25&lt;/<span class="html-tag">td</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="html-tag">tr</span>&gt;<br>
+&lt;/<span class="html-tag">table</span>&gt;
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>3 talabali jadval yarating:</p>
+                        <div class="interactive-demo">
+                            <table border="1" style="width: 100%; border-collapse: collapse;">
+                                <tr>
+                                    <th style="padding: 10px;">Ism</th>
+                                    <th style="padding: 10px;">Yosh</th>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px;">Ali</td>
+                                    <td style="padding: 10px;">20</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 10px;">Vali</td>
+                                    <td style="padding: 10px;">22</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('html-5')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 6 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 6</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="html-6"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Formalar (Forms)</h3>
+                    <p class="lesson-description">
+                        Foydalanuvchidan ma'lumot olish uchun formalar.
+                    </p>
+                    
+                    <div class="code-block" data-language="HTML">
+&lt;<span class="html-tag">form</span> <span class="html-attr">action</span>=<span class="html-value">"/submit"</span> <span class="html-attr">method</span>=<span class="html-value">"POST"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">label</span>&gt;Ismingiz:&lt;/<span class="html-tag">label</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">input</span> <span class="html-attr">type</span>=<span class="html-value">"text"</span> <span class="html-attr">name</span>=<span class="html-value">"ism"</span>&gt;<br><br>
+&nbsp;&nbsp;&lt;<span class="html-tag">label</span>&gt;Email:&lt;/<span class="html-tag">label</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">input</span> <span class="html-attr">type</span>=<span class="html-value">"email"</span> <span class="html-attr">name</span>=<span class="html-value">"email"</span>&gt;<br><br>
+&nbsp;&nbsp;&lt;<span class="html-tag">button</span> <span class="html-attr">type</span>=<span class="html-value">"submit"</span>&gt;Yuborish&lt;/<span class="html-tag">button</span>&gt;<br>
+&lt;/<span class="html-tag">form</span>&gt;
+                    </div>
+                    
+                    <div class="quiz-container">
+                        <h4 class="practice-title"><i class="fas fa-question-circle"></i> Test</h4>
+                        <p class="quiz-question">Formada email kiritish uchun qaysi input type ishlatiladi?</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">text</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'correct')">email</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">password</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">number</div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('html-6')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 7 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 7</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="html-7"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">DIV va SPAN</h3>
+                    <p class="lesson-description">
+                        Kontener elementlari - guruhlash uchun.
+                    </p>
+                    
+                    <div class="code-block" data-language="HTML">
+<span class="js-comment">&lt;!-- DIV - blok elementi --&gt;</span><br>
+&lt;<span class="html-tag">div</span> <span class="html-attr">class</span>=<span class="html-value">"container"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">h2</span>&gt;Sarlavha&lt;/<span class="html-tag">h2</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">p</span>&gt;Matn kontenti&lt;/<span class="html-tag">p</span>&gt;<br>
+&lt;/<span class="html-tag">div</span>&gt;<br><br>
+
+<span class="js-comment">&lt;!-- SPAN - inline elementi --&gt;</span><br>
+&lt;<span class="html-tag">p</span>&gt;Bu &lt;<span class="html-tag">span</span> <span class="html-attr">style</span>=<span class="html-value">"color: red;"</span>&gt;qizil&lt;/<span class="html-tag">span</span>&gt; matn.&lt;/<span class="html-tag">p</span>&gt;
+                    </div>
+                    
+                    <div class="tip-box">
+                        <strong>💡 Farq:</strong> DIV yangi qatordan boshlanadi, SPAN esa matn ichida qoladi.
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('html-7')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 8 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 8</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="html-8"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Semantik HTML5 teglari</h3>
+                    <p class="lesson-description">
+                        Yangi semantik teglar - sahifa strukturasi uchun.
+                    </p>
+                    
+                    <div class="code-block" data-language="HTML">
+&lt;<span class="html-tag">header</span>&gt;Sarlavha bo'limi&lt;/<span class="html-tag">header</span>&gt;<br>
+&lt;<span class="html-tag">nav</span>&gt;Navigatsiya menyusi&lt;/<span class="html-tag">nav</span>&gt;<br>
+&lt;<span class="html-tag">main</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">article</span>&gt;Asosiy maqola&lt;/<span class="html-tag">article</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">section</span>&gt;Bo'lim&lt;/<span class="html-tag">section</span>&gt;<br>
+&lt;/<span class="html-tag">main</span>&gt;<br>
+&lt;<span class="html-tag">aside</span>&gt;Yon panel&lt;/<span class="html-tag">aside</span>&gt;<br>
+&lt;<span class="html-tag">footer</span>&gt;Pastki qism&lt;/<span class="html-tag">footer</span>&gt;
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>Semantik teglardan foydalanib sahifa strukturasi yarating.</p>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('html-8')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 9 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 9</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="html-9"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Multimedia elementlari</h3>
+                    <p class="lesson-description">
+                        Video va audio fayllarini qo'shish.
+                    </p>
+                    
+                    <div class="code-block" data-language="HTML">
+<span class="js-comment">&lt;!-- Video --&gt;</span><br>
+&lt;<span class="html-tag">video</span> <span class="html-attr">width</span>=<span class="html-value">"400"</span> <span class="html-attr">controls</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">source</span> <span class="html-attr">src</span>=<span class="html-value">"video.mp4"</span> <span class="html-attr">type</span>=<span class="html-value">"video/mp4"</span>&gt;<br>
+&lt;/<span class="html-tag">video</span>&gt;<br><br>
+
+<span class="js-comment">&lt;!-- Audio --&gt;</span><br>
+&lt;<span class="html-tag">audio</span> <span class="html-attr">controls</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">source</span> <span class="html-attr">src</span>=<span class="html-value">"audio.mp3"</span> <span class="html-attr">type</span>=<span class="html-value">"audio/mpeg"</span>&gt;<br>
+&lt;/<span class="html-tag">audio</span>&gt;
+                    </div>
+                    
+                    <div class="tip-box">
+                        <strong>💡 Maslahat:</strong> controls atributi video/audio boshqaruv panelini ko'rsatadi.
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('html-9')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 10 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 10</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="html-10"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">To'liq HTML Loyiha</h3>
+                    <p class="lesson-description">
+                        Barcha o'rganganlarimizni qo'llab, to'liq sahifa yaratamiz.
+                    </p>
+                    
+                    <div class="code-block" data-language="HTML">
+&lt;!DOCTYPE html&gt;<br>
+&lt;<span class="html-tag">html</span> <span class="html-attr">lang</span>=<span class="html-value">"uz"</span>&gt;<br>
+&lt;<span class="html-tag">head</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">meta</span> <span class="html-attr">charset</span>=<span class="html-value">"UTF-8"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">title</span>&gt;Mening Blogim&lt;/<span class="html-tag">title</span>&gt;<br>
+&lt;/<span class="html-tag">head</span>&gt;<br>
+&lt;<span class="html-tag">body</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">header</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="html-tag">h1</span>&gt;Mening Blogim&lt;/<span class="html-tag">h1</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="html-tag">nav</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="html-tag">a</span> <span class="html-attr">href</span>=<span class="html-value">"#"</span>&gt;Bosh sahifa&lt;/<span class="html-tag">a</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span class="html-tag">nav</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="html-tag">header</span>&gt;<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">main</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="html-tag">article</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="html-tag">h2</span>&gt;Veb dasturlash haqida&lt;/<span class="html-tag">h2</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="html-tag">p</span>&gt;HTML asoslari...&lt;/<span class="html-tag">p</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="html-tag">img</span> <span class="html-attr">src</span>=<span class="html-value">"rasm.jpg"</span> <span class="html-attr">alt</span>=<span class="html-value">"Veb dasturlash"</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;/<span class="html-tag">article</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="html-tag">main</span>&gt;<br>
+&nbsp;&nbsp;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">footer</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="html-tag">p</span>&gt;&copy; 2023 Mening Blogim&lt;/<span class="html-tag">p</span>&gt;<br>
+&nbsp;&nbsp;&lt;/<span class="html-tag">footer</span>&gt;<br>
+&lt;/<span class="html-tag">body</span>&gt;<br>
+&lt;/<span class="html-tag">html</span>&gt;
+                    </div>
+                    
+                    <div class="success-box">
+                        <strong>🎉 Tabriklaymiz!</strong> Siz HTML kursini muvaffaqiyatli yakunladingiz!
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('html-10')">
+                        HTML kursini tugatish <i class="fas fa-trophy"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CSS DARSLARI -->
+        <section id="css-course" class="course-section">
+            <h1 style="color: white; margin-bottom: 30px; font-size: 2.5rem;">
+                <i class="fab fa-css3-alt"></i> CSS Darslari - 10 Dars
+            </h1>
+            
+            <!-- DARS 1 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 1</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="css-1"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">CSS nima? Qanday ulash mumkin?</h3>
+                    <p class="lesson-description">
+                        CSS - Cascading Style Sheets (Kaskadli uslub jadvallari). HTML elementlarini bezash uchun.
+                    </p>
+                    
+                    <div class="code-block" data-language="CSS">
+<span class="css-comment">/* 1. Inline CSS (ichki) */</span><br>
+&lt;<span class="html-tag">h1</span> <span class="html-attr">style</span>=<span class="html-value">"color: blue;"</span>&gt;Sarlavha&lt;/<span class="html-tag">h1</span>&gt;<br><br>
+
+<span class="css-comment">/* 2. Internal CSS (ichki) */</span><br>
+&lt;<span class="html-tag">style</span>&gt;<br>
+&nbsp;&nbsp;<span class="css-selector">h1</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-prop">color</span>: <span class="css-value">red</span>;<br>
+&nbsp;&nbsp;}<br>
+&lt;/<span class="html-tag">style</span>&gt;<br><br>
+
+<span class="css-comment">/* 3. External CSS (tashqi) */</span><br>
+&lt;<span class="html-tag">link</span> <span class="html-attr">rel</span>=<span class="html-value">"stylesheet"</span> <span class="html-attr">href</span>=<span class="html-value">"style.css"</span>&gt;
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>h1 sarlavhasini qizil rangga bo'yang:</p>
+                        <div class="interactive-demo">
+                            <h1 style="color: red;">Qizil sarlavha</h1>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('css-1')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 2 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 2</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="css-2"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Selectors (Tanlovchilar)</h3>
+                    <p class="lesson-description">
+                        Qaysi elementlarga CSS qo'llanilishini aniqlovchi qoidalar.
+                    </p>
+                    
+                    <div class="code-block" data-language="CSS">
+<span class="css-comment">/* Element selector */</span><br>
+<span class="css-selector">p</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">color</span>: <span class="css-value">blue</span>;<br>
+}<br><br>
+
+<span class="css-comment">/* Class selector */</span><br>
+<span class="css-selector">.qizil</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">color</span>: <span class="css-value">red</span>;<br>
+}<br><br>
+
+<span class="css-comment">/* ID selector */</span><br>
+<span class="css-selector">#maxsus</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">color</span>: <span class="css-value">green</span>;<br>
+}<br><br>
+
+<span class="css-comment">/* Group selector */</span><br>
+<span class="css-selector">h1, h2, h3</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">font-family</span>: <span class="css-value">Arial</span>;<br>
+}
+                    </div>
+                    
+                    <div class="quiz-container">
+                        <h4 class="practice-title"><i class="fas fa-question-circle"></i> Test</h4>
+                        <p class="quiz-question">Qaysi selector faqat bitta elementga qo'llaniladi?</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">Class selector</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'correct')">ID selector</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">Element selector</div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('css-2')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 3 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 3</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="css-3"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Ranglar va Fonlar</h3>
+                    <p class="lesson-description">
+                        Elementlarning rangini va fonini o'zgartirish.
+                    </p>
+                    
+                    <div class="code-block" data-language="CSS">
+<span class="css-selector">.element</span> {<br>
+&nbsp;&nbsp;<span class="css-comment">/* Matn rangi */</span><br>
+&nbsp;&nbsp;<span class="css-prop">color</span>: <span class="css-value">#ff0000</span>; <span class="css-comment">/* HEX */</span><br>
+&nbsp;&nbsp;<span class="css-prop">color</span>: <span class="css-value">rgb(255, 0, 0)</span>; <span class="css-comment">/* RGB */</span><br>
+&nbsp;&nbsp;<span class="css-prop">color</span>: <span class="css-value">rgba(255, 0, 0, 0.5)</span>; <span class="css-comment">/* RGBA */</span><br><br>
+&nbsp;&nbsp;<span class="css-comment">/* Fon rangi */</span><br>
+&nbsp;&nbsp;<span class="css-prop">background-color</span>: <span class="css-value">blue</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">background</span>: <span class="css-value">linear-gradient(to right, red, yellow)</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">background-image</span>: <span class="css-value">url('fon.jpg')</span>;<br>
+}
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>Div elementiga gradient fon qo'ying:</p>
+                        <div class="interactive-demo">
+                            <div style="padding: 30px; background: linear-gradient(to right, #667eea, #764ba2); color: white; border-radius: 10px;">
+                                Gradient fonli element
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('css-3')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 4 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 4</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="css-4"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Box Model - Margin, Padding, Border</h3>
+                    <p class="lesson-description">
+                        Har bir HTML elementining o'z "qutisi" bor.
+                    </p>
+                    
+                    <div class="code-block" data-language="CSS">
+<span class="css-selector">.box</span> {<br>
+&nbsp;&nbsp;<span class="css-comment">/* Ichki masofa */</span><br>
+&nbsp;&nbsp;<span class="css-prop">padding</span>: <span class="css-value">20px</span>;<br><br>
+&nbsp;&nbsp;<span class="css-comment">/* Tashqi masofa */</span><br>
+&nbsp;&nbsp;<span class="css-prop">margin</span>: <span class="css-value">15px</span>;<br><br>
+&nbsp;&nbsp;<span class="css-comment">/* Chegara */</span><br>
+&nbsp;&nbsp;<span class="css-prop">border</span>: <span class="css-value">2px solid black</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">border-radius</span>: <span class="css-value">10px</span>;<br><br>
+&nbsp;&nbsp;<span class="css-comment">/* O'lcham */</span><br>
+&nbsp;&nbsp;<span class="css-prop">width</span>: <span class="css-value">300px</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">height</span>: <span class="css-value">200px</span>;<br>
+}
+                    </div>
+                    
+                    <div class="interactive-demo">
+                        <h4>Box Model vizualizatsiyasi:</h4>
+                        <div style="position: relative; margin: 40px 0;">
+                            <!-- Margin -->
+                            <div style="background: #f8d7da; padding: 20px; border: 2px dashed #dc3545;">
+                                <!-- Border -->
+                                <div style="background: #fff3cd; padding: 15px; border: 3px solid #ffc107;">
+                                    <!-- Padding -->
+                                    <div style="background: #d1ecf1; padding: 10px; border: 2px dotted #17a2b8;">
+                                        <!-- Content -->
+                                        <div style="background: #d4edda; padding: 30px; text-align: center; border: 2px solid #28a745;">
+                                            Content
+                                        </div>
+                                        <div style="text-align: center; margin-top: 5px; color: #17a2b8;">Padding</div>
+                                    </div>
+                                    <div style="text-align: center; margin-top: 5px; color: #ffc107;">Border</div>
+                                </div>
+                                <div style="text-align: center; margin-top: 5px; color: #dc3545;">Margin</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('css-4')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 5 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 5</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="css-5"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Display va Position</h3>
+                    <p class="lesson-description">
+                        Elementlarning ko'rinishi va joylashishini boshqarish.
+                    </p>
+                    
+                    <div class="code-block" data-language="CSS">
+<span class="css-comment">/* Display turlari */</span><br>
+<span class="css-selector">.block</span> { <span class="css-prop">display</span>: <span class="css-value">block</span>; }<br>
+<span class="css-selector">.inline</span> { <span class="css-prop">display</span>: <span class="css-value">inline</span>; }<br>
+<span class="css-selector">.inline-block</span> { <span class="css-prop">display</span>: <span class="css-value">inline-block</span>; }<br>
+<span class="css-selector">.flex</span> { <span class="css-prop">display</span>: <span class="css-value">flex</span>; }<br><br>
+
+<span class="css-comment">/* Position turlari */</span><br>
+<span class="css-selector">.relative</span> { <span class="css-prop">position</span>: <span class="css-value">relative</span>; }<br>
+<span class="css-selector">.absolute</span> { <span class="css-prop">position</span>: <span class="css-value">absolute</span>; }<br>
+<span class="css-selector">.fixed</span> { <span class="css-prop">position</span>: <span class="css-value">fixed</span>; }<br>
+<span class="css-selector">.sticky</span> { <span class="css-prop">position</span>: <span class="css-value">sticky</span>; }
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>3 ta elementni flexbox yordamida markazlashtiring:</p>
+                        <div class="interactive-demo">
+                            <div style="display: flex; justify-content: center; gap: 20px;">
+                                <div style="background: #667eea; color: white; padding: 20px; border-radius: 5px;">1</div>
+                                <div style="background: #764ba2; color: white; padding: 20px; border-radius: 5px;">2</div>
+                                <div style="background: #667eea; color: white; padding: 20px; border-radius: 5px;">3</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('css-5')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 6 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 6</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="css-6"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Flexbox - Zamonaviy Maketlar</h3>
+                    <p class="lesson-description">
+                        Moslashuvchan (flexible) maketlar yaratish.
+                    </p>
+                    
+                    <div class="code-block" data-language="CSS">
+<span class="css-selector">.container</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">display</span>: <span class="css-value">flex</span>;<br>
+&nbsp;&nbsp;<span class="css-comment">/* Gorizontal joylashuv */</span><br>
+&nbsp;&nbsp;<span class="css-prop">justify-content</span>: <span class="css-value">space-between</span>;<br>
+&nbsp;&nbsp;<span class="css-comment">/* Vertikal joylashuv */</span><br>
+&nbsp;&nbsp;<span class="css-prop">align-items</span>: <span class="css-value">center</span>;<br>
+&nbsp;&nbsp;<span class="css-comment">/* Yo'nalish */</span><br>
+&nbsp;&nbsp;<span class="css-prop">flex-direction</span>: <span class="css-value">row</span>; <span class="css-comment">/* column, row-reverse */</span><br>
+&nbsp;&nbsp;<span class="css-comment">/* Qatorga sig'adigan elementlar */</span><br>
+&nbsp;&nbsp;<span class="css-prop">flex-wrap</span>: <span class="css-value">wrap</span>;<br>
+}<br><br>
+
+<span class="css-selector">.item</span> {<br>
+&nbsp;&nbsp;<span class="css-comment">/* O'lcham nisbati */</span><br>
+&nbsp;&nbsp;<span class="css-prop">flex</span>: <span class="css-value">1</span>;<br>
+&nbsp;&nbsp;<span class="css-comment">/* Maxsus tartib */</span><br>
+&nbsp;&nbsp;<span class="css-prop">order</span>: <span class="css-value">2</span>;<br>
+}
+                    </div>
+                    
+                    <div class="interactive-demo">
+                        <h4>Flexbox demo:</h4>
+                        <div style="display: flex; gap: 10px; margin: 20px 0;">
+                            <div style="flex: 1; background: #667eea; color: white; padding: 20px; text-align: center;">flex: 1</div>
+                            <div style="flex: 2; background: #764ba2; color: white; padding: 20px; text-align: center;">flex: 2</div>
+                            <div style="flex: 1; background: #667eea; color: white; padding: 20px; text-align: center;">flex: 1</div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('css-6')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 7 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 7</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="css-7"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Grid - Izchil Maketlar</h3>
+                    <p class="lesson-description">
+                        Qator va ustunlarga asoslangan maketlar.
+                    </p>
+                    
+                    <div class="code-block" data-language="CSS">
+<span class="css-selector">.container</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">display</span>: <span class="css-value">grid</span>;<br>
+&nbsp;&nbsp;<span class="css-comment">/* Ustunlar */</span><br>
+&nbsp;&nbsp;<span class="css-prop">grid-template-columns</span>: <span class="css-value">1fr 1fr 1fr</span>;<br>
+&nbsp;&nbsp;<span class="css-comment">/* Qatorlar */</span><br>
+&nbsp;&nbsp;<span class="css-prop">grid-template-rows</span>: <span class="css-value">100px 200px</span>;<br>
+&nbsp;&nbsp;<span class="css-comment">/* Oraliq */</span><br>
+&nbsp;&nbsp;<span class="css-prop">gap</span>: <span class="css-value">20px</span>;<br>
+}<br><br>
+
+<span class="css-selector">.item</span> {<br>
+&nbsp;&nbsp;<span class="css-comment">/* Element joylashishi */</span><br>
+&nbsp;&nbsp;<span class="css-prop">grid-column</span>: <span class="css-value">1 / 3</span>; <span class="css-comment">/* 1-ustundan 3-ustungacha */</span><br>
+&nbsp;&nbsp;<span class="css-prop">grid-row</span>: <span class="css-value">1</span>; <span class="css-comment">/* 1-qator */</span><br>
+}
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>3x3 grid yarating:</p>
+                        <div class="interactive-demo">
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                                <div style="background: #667eea; color: white; padding: 20px; text-align: center;">1</div>
+                                <div style="background: #764ba2; color: white; padding: 20px; text-align: center;">2</div>
+                                <div style="background: #667eea; color: white; padding: 20px; text-align: center;">3</div>
+                                <div style="background: #764ba2; color: white; padding: 20px; text-align: center;">4</div>
+                                <div style="background: #667eea; color: white; padding: 20px; text-align: center;">5</div>
+                                <div style="background: #764ba2; color: white; padding: 20px; text-align: center;">6</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('css-7')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 8 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 8</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="css-8"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Transition va Transform</h3>
+                    <p class="lesson-description">
+                        Elementlarga o'tish va o'zgartirish effektlari.
+                    </p>
+                    
+                    <div class="code-block" data-language="CSS">
+<span class="css-comment">/* Transition - sekin o'tish */</span><br>
+<span class="css-selector">.button</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">background</span>: <span class="css-value">blue</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">transition</span>: <span class="css-value">all 0.3s ease</span>;<br>
+}<br><br>
+<span class="css-selector">.button:hover</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">background</span>: <span class="css-value">darkblue</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">transform</span>: <span class="css-value">scale(1.1)</span>;<br>
+}<br><br>
+
+<span class="css-comment">/* Transform - o'zgartirish */</span><br>
+<span class="css-selector">.element</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">transform</span>: <span class="css-value">rotate(45deg)</span>; <span class="css-comment">/* aylantirish */</span><br>
+&nbsp;&nbsp;<span class="css-prop">transform</span>: <span class="css-value">translateX(50px)</span>; <span class="css-comment">/* siljitish */</span><br>
+&nbsp;&nbsp;<span class="css-prop">transform</span>: <span class="css-value">scale(1.5)</span>; <span class="css-comment">/* kattalash */</span><br>
+&nbsp;&nbsp;<span class="css-prop">transform</span>: <span class="css-value">skew(20deg)</span>; <span class="css-comment">/* qiyshaytirish */</span><br>
+}
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>Hover effekti bilan tugma yarating:</p>
+                        <div class="interactive-demo">
+                            <button onclick="demoTransform()" style="background: #0984e3; color: white; border: none; padding: 15px 30px; border-radius: 8px; cursor: pointer; transition: all 0.3s; font-size: 16px;">
+                                Sichqonchani olib boring
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('css-8')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 9 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 9</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="css-9"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Animatsiyalar (@keyframes)</h3>
+                    <p class="lesson-description">
+                        Elementlarga harakat qo'shish.
+                    </p>
+                    
+                    <div class="code-block" data-language="CSS">
+<span class="css-comment">/* Animatsiya yaratish */</span><br>
+<span class="css-selector">@keyframes</span> <span class="css-value">harakat</span> {<br>
+&nbsp;&nbsp;<span class="css-selector">0%</span> { <span class="css-prop">transform</span>: <span class="css-value">translateX(0)</span>; }<br>
+&nbsp;&nbsp;<span class="css-selector">50%</span> { <span class="css-prop">transform</span>: <span class="css-value">translateX(100px)</span>; }<br>
+&nbsp;&nbsp;<span class="css-selector">100%</span> { <span class="css-prop">transform</span>: <span class="css-value">translateX(0)</span>; }<br>
+}<br><br>
+
+<span class="css-selector">.animated</span> {<br>
+&nbsp;&nbsp;<span class="css-prop">animation-name</span>: <span class="css-value">harakat</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">animation-duration</span>: <span class="css-value">2s</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">animation-timing-function</span>: <span class="css-value">ease-in-out</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">animation-delay</span>: <span class="css-value">0.5s</span>;<br>
+&nbsp;&nbsp;<span class="css-prop">animation-iteration-count</span>: <span class="css-value">infinite</span>;<br>
+&nbsp;&nbsp;<span class="css-comment">/* Qisqa yozuv */</span><br>
+&nbsp;&nbsp;<span class="css-prop">animation</span>: <span class="css-value">harakat 2s ease-in-out 0.5s infinite</span>;<br>
+}
+                    </div>
+                    
+                    <div class="interactive-demo">
+                        <h4>Animatsiya demo:</h4>
+                        <button onclick="startCssAnimation()" style="background: #00b894; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; margin-bottom: 15px;">
+                            Animatsiyani boshlash
+                        </button>
+                        <div id="animationDemo" style="width: 50px; height: 50px; background: #0984e3; border-radius: 50%; margin: 0 auto;"></div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('css-9')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 10 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 10</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="css-10"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Responsive Design - Media Queries</h3>
+                    <p class="lesson-description">
+                        Turli qurilmalar uchun moslashtirish.
+                    </p>
+                    
+                    <div class="code-block" data-language="CSS">
+<span class="css-comment">/* Mobil (telefonlar) */</span><br>
+<span class="css-selector">@media</span> (<span class="css-prop">max-width</span>: <span class="css-value">576px</span>) {<br>
+&nbsp;&nbsp;<span class="css-selector">.container</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-prop">padding</span>: <span class="css-value">10px</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-prop">font-size</span>: <span class="css-value">14px</span>;<br>
+&nbsp;&nbsp;}<br>
+}<br><br>
+
+<span class="css-comment">/* Planshetlar */</span><br>
+<span class="css-selector">@media</span> (<span class="css-prop">min-width</span>: <span class="css-value">577px</span>) <span class="css-keyword">and</span> (<span class="css-prop">max-width</span>: <span class="css-value">768px</span>) {<br>
+&nbsp;&nbsp;<span class="css-selector">.container</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-prop">max-width</span>: <span class="css-value">90%</span>;<br>
+&nbsp;&nbsp;}<br>
+}<br><br>
+
+<span class="css-comment">/* Desktop */</span><br>
+<span class="css-selector">@media</span> (<span class="css-prop">min-width</span>: <span class="css-value">769px</span>) {<br>
+&nbsp;&nbsp;<span class="css-selector">.container</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-prop">max-width</span>: <span class="css-value">1200px</span>;<br>
+&nbsp;&nbsp;}<br>
+}
+                    </div>
+                    
+                    <div class="success-box">
+                        <strong>🎉 Tabriklaymiz!</strong> Siz CSS kursini muvaffaqiyatli yakunladingiz!
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('css-10')">
+                        CSS kursini tugatish <i class="fas fa-trophy"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- JAVASCRIPT DARSLARI -->
+        <section id="js-course" class="course-section">
+            <h1 style="color: white; margin-bottom: 30px; font-size: 2.5rem;">
+                <i class="fab fa-js-square"></i> JavaScript Darslari - 10 Dars
+            </h1>
+            
+            <!-- DARS 1 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 1</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="js-1"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">JavaScript nima? Qanday ulash mumkin?</h3>
+                    <p class="lesson-description">
+                        JavaScript - veb-sahifalarga interaktivlik qo'shish uchun dasturlash tili.
+                    </p>
+                    
+                    <div class="code-block" data-language="JavaScript">
+<span class="js-comment">// 1. Inline JavaScript</span><br>
+&lt;<span class="html-tag">button</span> <span class="html-attr">onclick</span>=<span class="html-value">"alert('Salom!')"</span>&gt;<br>
+&nbsp;&nbsp;Meni bos<br>
+&lt;/<span class="html-tag">button</span>&gt;<br><br>
+
+<span class="js-comment">// 2. Internal JavaScript</span><br>
+&lt;<span class="html-tag">script</span>&gt;<br>
+&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-string">'Salom Dunyo!'</span>);<br>
+&lt;/<span class="html-tag">script</span>&gt;<br><br>
+
+<span class="js-comment">// 3. External JavaScript</span><br>
+&lt;<span class="html-tag">script</span> <span class="html-attr">src</span>=<span class="html-value">"script.js"</span>&gt;&lt;/<span class="html-tag">script</span>&gt;
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>JavaScript yordamida xabar chiqaring:</p>
+                        <div class="interactive-demo">
+                            <button onclick="alert('Salom JavaScript!')" style="background: #f0db4f; color: #323330; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: bold;">
+                                Xabarni ko'rish
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('js-1')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 2 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 2</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="js-2"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">O'zgaruvchilar: var, let, const</h3>
+                    <p class="lesson-description">
+                        Ma'lumotlarni saqlash uchun o'zgaruvchilar.
+                    </p>
+                    
+                    <div class="code-block" data-language="JavaScript">
+<span class="js-comment">// var - eski usul</span><br>
+<span class="js-keyword">var</span> eskiOzgaruvchi = <span class="js-string">"Qiymat"</span>;<br>
+<span class="js-comment">// Kamchiligi: butun funksiyada ko'rinadi</span><br><br>
+
+<span class="js-comment">// let - zamonaviy, o'zgaruvchan</span><br>
+<span class="js-keyword">let</span> yangiOzgaruvchi = <span class="js-number">42</span>;<br>
+yangiOzgaruvchi = <span class="js-number">50</span>; <span class="js-comment">// O'zgartirish mumkin</span><br><br>
+
+<span class="js-comment">// const - doimiy, o'zgarmas</span><br>
+<span class="js-keyword">const</span> PI = <span class="js-number">3.14159</span>;<br>
+<span class="js-comment">// PI = 3.14; // Xato! O'zgarmas</span><br><br>
+
+<span class="js-comment">// Ma'lumot turlari</span><br>
+<span class="js-keyword">let</span> matn = <span class="js-string">"Salom"</span>; <span class="js-comment">// String</span><br>
+<span class="js-keyword">let</span> raqam = <span class="js-number">123</span>; <span class="js-comment">// Number</span><br>
+<span class="js-keyword">let</span> rost = <span class="js-keyword">true</span>; <span class="js-comment">// Boolean</span><br>
+<span class="js-keyword">let</span> massiv = [<span class="js-number">1</span>, <span class="js-number">2</span>, <span class="js-number">3</span>]; <span class="js-comment">// Array</span><br>
+<span class="js-keyword">let</span> obyekt = { <span class="js-property">ism</span>: <span class="js-string">"Ali"</span> }; <span class="js-comment">// Object</span>
+                    </div>
+                    
+                    <div class="quiz-container">
+                        <h4 class="practice-title"><i class="fas fa-question-circle"></i> Test</h4>
+                        <p class="quiz-question">Qaysi o'zgaruvchi o'zgarmas qiymat saqlaydi?</p>
+                        <div class="quiz-options">
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">var</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'wrong')">let</div>
+                            <div class="quiz-option" onclick="checkAnswer(this, 'correct')">const</div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('js-2')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 3 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 3</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="js-3"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Operatorlar va Amallar</h3>
+                    <p class="lesson-description">
+                        Matematik, solishtirish va mantiqiy operatorlar.
+                    </p>
+                    
+                    <div class="code-block" data-language="JavaScript">
+<span class="js-comment">// Matematik operatorlar</span><br>
+<span class="js-keyword">let</span> x = <span class="js-number">10</span> + <span class="js-number">5</span>; <span class="js-comment">// 15 (qo'shish)</span><br>
+<span class="js-keyword">let</span> y = <span class="js-number">10</span> - <span class="js-number">5</span>; <span class="js-comment">// 5 (ayirish)</span><br>
+<span class="js-keyword">let</span> z = <span class="js-number">10</span> * <span class="js-number">5</span>; <span class="js-comment">// 50 (ko'paytirish)</span><br>
+<span class="js-keyword">let</span> w = <span class="js-number">10</span> / <span class="js-number">5</span>; <span class="js-comment">// 2 (bo'lish)</span><br>
+<span class="js-keyword">let</span> q = <span class="js-number">10</span> % <span class="js-number">3</span>; <span class="js-comment">// 1 (qoldiq)</span><br><br>
+
+<span class="js-comment">// Solishtirish operatorlari</span><br>
+<span class="js-keyword">let</span> tengmi = (<span class="js-number">5</span> == <span class="js-string">"5"</span>); <span class="js-comment">// true (qiymat)</span><br>
+<span class="js-keyword">let</span> qatitengmi = (<span class="js-number">5</span> === <span class="js-string">"5"</span>); <span class="js-comment">// false (qiymat va tur)</span><br>
+<span class="js-keyword">let</span> katta = (<span class="js-number">10</span> > <span class="js-number">5</span>); <span class="js-comment">// true</span><br>
+<span class="js-keyword">let</span> kichik = (<span class="js-number">10</span> < <span class="js-number">5</span>); <span class="js-comment">// false</span><br><br>
+
+<span class="js-comment">// Mantiqiy operatorlar</span><br>
+<span class="js-keyword">let</span> va = (<span class="js-keyword">true</span> && <span class="js-keyword">false</span>); <span class="js-comment">// false (AND)</span><br>
+<span class="js-keyword">let</span> yoki = (<span class="js-keyword">true</span> || <span class="js-keyword">false</span>); <span class="js-comment">// true (OR)</span><br>
+<span class="js-keyword">let</span> inkor = !<span class="js-keyword">true</span>; <span class="js-comment">// false (NOT)</span>
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>Ikki sonni qo'shadigan funksiya yarating:</p>
+                        <div class="interactive-demo">
+                            <input type="number" id="num1" placeholder="Birinchi son" style="padding: 8px; width: 48%; margin-right: 2%;">
+                            <input type="number" id="num2" placeholder="Ikkinchi son" style="padding: 8px; width: 48%;">
+                            <button onclick="calculateSum()" style="background: #f0db4f; color: #323330; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%;">
+                                Yig'indini hisoblash
+                            </button>
+                            <div id="sumResult" style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('js-3')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 4 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 4</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="js-4"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Shart operatorlari: if, else, switch</h3>
+                    <p class="lesson-description">
+                        Shartlarga qarab kod ishlatish.
+                    </p>
+                    
+                    <div class="code-block" data-language="JavaScript">
+<span class="js-comment">// if/else</span><br>
+<span class="js-keyword">let</span> yosh = <span class="js-number">18</span>;<br>
+<br>
+<span class="js-keyword">if</span> (yosh >= <span class="js-number">18</span>) {<br>
+&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-string">"Katta odam"</span>);<br>
+} <span class="js-keyword">else</span> {<br>
+&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-string">"Yosh bola"</span>);<br>
+}<br><br>
+
+<span class="js-comment">// else if (bir nechta shart)</span><br>
+<span class="js-keyword">let</span> baho = <span class="js-number">85</span>;<br>
+<br>
+<span class="js-keyword">if</span> (baho >= <span class="js-number">90</span>) {<br>
+&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-string">"A'lo"</span>);<br>
+} <span class="js-keyword">else</span> <span class="js-keyword">if</span> (baho >= <span class="js-number">80</span>) {<br>
+&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-string">"Yaxshi"</span>);<br>
+} <span class="js-keyword">else</span> {<br>
+&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-string">"Qoniqarli"</span>);<br>
+}<br><br>
+
+<span class="js-comment">// Ternary operator (qisqa)</span><br>
+<span class="js-keyword">let</span> natija = (yosh >= <span class="js-number">18</span>) ? <span class="js-string">"Katta"</span> : <span class="js-string">"Yosh"</span>;<br><br>
+
+<span class="js-comment">// switch/case</span><br>
+<span class="js-keyword">let</span> kun = <span class="js-string">"Dushanba"</span>;<br>
+<br>
+<span class="js-keyword">switch</span> (kun) {<br>
+&nbsp;&nbsp;<span class="js-keyword">case</span> <span class="js-string">"Dushanba"</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-string">"Hafta boshlandi"</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="js-keyword">break</span>;<br>
+&nbsp;&nbsp;<span class="js-keyword">case</span> <span class="js-string">"Juma"</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-string">"Yakun kun"</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="js-keyword">break</span>;<br>
+&nbsp;&nbsp;<span class="js-keyword">default</span>:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-string">"Oddiy kun"</span>);<br>
+}
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>Yoshni tekshiradigan dastur yarating:</p>
+                        <div class="interactive-demo">
+                            <input type="number" id="ageCheck" placeholder="Yoshingizni kiriting" style="padding: 8px; width: 100%; margin-bottom: 10px;">
+                            <button onclick="checkAgeCondition()" style="background: #f0db4f; color: #323330; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; width: 100%;">
+                                Tekshirish
+                            </button>
+                            <div id="ageResult" style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('js-4')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 5 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 5</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="js-5"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Tsikllar: for, while, forEach</h3>
+                    <p class="lesson-description">
+                        Kodni takrorlash.
+                    </p>
+                    
+                    <div class="code-block" data-language="JavaScript">
+<span class="js-comment">// for loop</span><br>
+<span class="js-keyword">for</span> (<span class="js-keyword">let</span> i = <span class="js-number">0</span>; i < <span class="js-number">5</span>; i++) {<br>
+&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(i); <span class="js-comment">// 0, 1, 2, 3, 4</span><br>
+}<br><br>
+
+<span class="js-comment">// while loop</span><br>
+<span class="js-keyword">let</span> j = <span class="js-number">0</span>;<br>
+<span class="js-keyword">while</span> (j < <span class="js-number">3</span>) {<br>
+&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(j); <span class="js-comment">// 0, 1, 2</span><br>
+&nbsp;&nbsp;j++;<br>
+}<br><br>
+
+<span class="js-comment">// do...while (kamida 1 marta ishlaydi)</span><br>
+<span class="js-keyword">let</span> k = <span class="js-number">0</span>;<br>
+<span class="js-keyword">do</span> {<br>
+&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(k); <span class="js-comment">// 0</span><br>
+&nbsp;&nbsp;k++;<br>
+} <span class="js-keyword">while</span> (k < <span class="js-number">0</span>);<br><br>
+
+<span class="js-comment">// forEach (massivlar uchun)</span><br>
+<span class="js-keyword">let</span> mevalar = [<span class="js-string">"olma"</span>, <span class="js-string">"nok"</span>, <span class="js-string">"banan"</span>];<br>
+mevalar.<span class="js-function">forEach</span>(<span class="js-keyword">function</span>(meva, index) {<br>
+&nbsp;&nbsp;<span class="js-builtin">console</span>.<span class="js-function">log</span>(index + <span class="js-string">": "</span> + meva);<br>
+});
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>1 dan 10 gacha bo'lgan sonlarni chiqaring:</p>
+                        <div class="interactive-demo">
+                            <button onclick="runLoopDemo()" style="background: #f0db4f; color: #323330; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; width: 100%; margin-bottom: 15px;">
+                                Tsiklni ishga tushirish
+                            </button>
+                            <div id="loopResult" style="padding: 15px; background: #f8f9fa; border-radius: 5px; min-height: 100px; font-family: 'Courier New', monospace;"></div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('js-5')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 6 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 6</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="js-6"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Funksiyalar</h3>
+                    <p class="lesson-description">
+                        Qayta ishlatiladigan kod bloklari.
+                    </p>
+                    
+                    <div class="code-block" data-language="JavaScript">
+<span class="js-comment">// 1. Oddiy funksiya</span><br>
+<span class="js-keyword">function</span> <span class="js-function">salomBer</span>(ism) {<br>
+&nbsp;&nbsp;<span class="js-keyword">return</span> <span class="js-string">"Salom, "</span> + ism + <span class="js-string">"!"</span>;<br>
+}<br><br>
+
+<span class="js-comment">// 2. Funksiya ifodasi</span><br>
+<span class="js-keyword">const</span> qoshish = <span class="js-keyword">function</span>(a, b) {<br>
+&nbsp;&nbsp;<span class="js-keyword">return</span> a + b;<br>
+};<br><br>
+
+<span class="js-comment">// 3. Arrow funksiya (ES6+)</span><br>
+<span class="js-keyword">const</span> ayirish = (a, b) =&gt; {<br>
+&nbsp;&nbsp;<span class="js-keyword">return</span> a - b;<br>
+};<br><br>
+
+<span class="js-comment">// 4. Qisqa arrow funksiya</span><br>
+<span class="js-keyword">const</span> kvadrat = x =&gt; x * x;<br><br>
+
+<span class="js-comment">// 5. Default parametrlar</span><br>
+<span class="js-keyword">function</span> <span class="js-function">ko'paytir</span>(a, b = <span class="js-number">1</span>) {<br>
+&nbsp;&nbsp;<span class="js-keyword">return</span> a * b;<br>
+}<br><br>
+
+<span class="js-comment">// Funksiyalarni chaqirish</span><br>
+<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-function">salomBer</span>(<span class="js-string">"Ali"</span>)); <span class="js-comment">// "Salom, Ali!"</span><br>
+<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-function">qoshish</span>(<span class="js-number">5</span>, <span class="js-number">3</span>)); <span class="js-comment">// 8</span><br>
+<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-function">kvadrat</span>(<span class="js-number">4</span>)); <span class="js-comment">// 16</span><br>
+<span class="js-builtin">console</span>.<span class="js-function">log</span>(<span class="js-function">ko'paytir</span>(<span class="js-number">5</span>)); <span class="js-comment">// 5 (b default 1)</span>
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>Harflarni katta qilib chiqaradigan funksiya yarating:</p>
+                        <div class="interactive-demo">
+                            <input type="text" id="textInput" placeholder="Matn kiriting" style="padding: 8px; width: 100%; margin-bottom: 10px;">
+                            <button onclick="convertToUppercase()" style="background: #f0db4f; color: #323330; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; width: 100%;">
+                                Katta harflarga o'tkazish
+                            </button>
+                            <div id="textResult" style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('js-6')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 7 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 7</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="js-7"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Massivlar (Arrays)</h3>
+                    <p class="lesson-description">
+                        Ro'yxatdagi ma'lumotlar bilan ishlash.
+                    </p>
+                    
+                    <div class="code-block" data-language="JavaScript">
+<span class="js-comment">// Massiv yaratish</span><br>
+<span class="js-keyword">let</span> mevalar = [<span class="js-string">"olma"</span>, <span class="js-string">"nok"</span>, <span class="js-string">"banan"</span>];<br>
+<span class="js-keyword">let</span> sonlar = [<span class="js-number">1</span>, <span class="js-number">2</span>, <span class="js-number">3</span>, <span class="js-number">4</span>, <span class="js-number">5</span>];<br><br>
+
+<span class="js-comment">// Elementlarga murojaat</span><br>
+<span class="js-builtin">console</span>.<span class="js-function">log</span>(mevalar[<span class="js-number">0</span>]); <span class="js-comment">// "olma"</span><br>
+<span class="js-builtin">console</span>.<span class="js-function">log</span>(mevalar.<span class="js-property">length</span>); <span class="js-comment">// 3</span><br><br>
+
+<span class="js-comment">// Massiv metodlari</span><br>
+mevalar.<span class="js-function">push</span>(<span class="js-string">"anor"</span>); <span class="js-comment">// oxiriga qo'shish</span><br>
+<span class="js-keyword">let</span> oxirgi = mevalar.<span class="js-function">pop</span>(); <span class="js-comment">// oxiridan olib tashlash</span><br>
+mevalar.<span class="js-function">unshift</span>(<span class="js-string">"uzum"</span>); <span class="js-comment">// boshiga qo'shish</span><br>
+<span class="js-keyword">let</span> birinchi = mevalar.<span class="js-function">shift</span>(); <span class="js-comment">// boshidan olib tashlash</span><br><br>
+
+<span class="js-comment">// map - har bir elementni o'zgartirish</span><br>
+<span class="js-keyword">let</span> kvadratlar = sonlar.<span class="js-function">map</span>(son =&gt; son * son);<br><br>
+
+<span class="js-comment">// filter - shartga mos elementlar</span><br>
+<span class="js-keyword">let</span> juftSonlar = sonlar.<span class="js-function">filter</span>(son =&gt; son % <span class="js-number">2</span> === <span class="js-number">0</span>);<br><br>
+
+<span class="js-comment">// reduce - barchasini birlashtirish</span><br>
+<span class="js-keyword">let</span> yigindi = sonlar.<span class="js-function">reduce</span>((total, son) =&gt; total + son, <span class="js-number">0</span>);
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>Massivdagi juft sonlarni toping:</p>
+                        <div class="interactive-demo">
+                            <div id="arrayDemo" style="padding: 15px; background: #f8f9fa; border-radius: 5px; margin-bottom: 10px;">
+                                Massiv: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                            </div>
+                            <button onclick="findEvenNumbers()" style="background: #f0db4f; color: #323330; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; width: 100%;">
+                                Juft sonlarni topish
+                            </button>
+                            <div id="evenResult" style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('js-7')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 8 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 8</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="js-8"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">Obyektlar (Objects)</h3>
+                    <p class="lesson-description">
+                        Kalit-qiymat juftliklari.
+                    </p>
+                    
+                    <div class="code-block" data-language="JavaScript">
+<span class="js-comment">// Obyekt yaratish</span><br>
+<span class="js-keyword">let</span> talaba = {<br>
+&nbsp;&nbsp;<span class="js-property">ism</span>: <span class="js-string">"Ali"</span>,<br>
+&nbsp;&nbsp;<span class="js-property">yosh</span>: <span class="js-number">20</span>,<br>
+&nbsp;&nbsp;<span class="js-property">fakultet</span>: <span class="js-string">"Dasturlash"</span>,<br>
+&nbsp;&nbsp;<span class="js-property">malumot</span>: <span class="js-keyword">function</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="js-keyword">return</span> <span class="js-keyword">this</span>.<span class="js-property">ism</span> + <span class="js-string">", "</span> + <span class="js-keyword">this</span>.<span class="js-property">yosh</span> + <span class="js-string">" yosh"</span>;<br>
+&nbsp;&nbsp;}<br>
+};<br><br>
+
+<span class="js-comment">// Property'ga murojaat</span><br>
+<span class="js-builtin">console</span>.<span class="js-function">log</span>(talaba.<span class="js-property">ism</span>); <span class="js-comment">// "Ali" (nuqta bilan)</span><br>
+<span class="js-builtin">console</span>.<span class="js-function">log</span>(talaba[<span class="js-string">"yosh"</span>]); <span class="js-comment">// 20 (kvadrat qavs bilan)</span><br><br>
+
+<span class="js-comment">// Property qo'shish/o'zgartirish</span><br>
+talaba.<span class="js-property">shahar</span> = <span class="js-string">"Toshkent"</span>;<br>
+talaba.<span class="js-property">yosh</span> = <span class="js-number">21</span>;<br><br>
+
+<span class="js-comment">// Method chaqirish</span><br>
+<span class="js-builtin">console</span>.<span class="js-function">log</span>(talaba.<span class="js-function">malumot</span>()); <span class="js-comment">// "Ali, 21 yosh"</span><br><br>
+
+<span class="js-comment">// Object.keys() - kalitlarni olish</span><br>
+<span class="js-keyword">let</span> kalitlar = <span class="js-builtin">Object</span>.<span class="js-function">keys</span>(talaba);<br><br>
+
+<span class="js-comment">// Object.values() - qiymatlarni olish</span><br>
+<span class="js-keyword">let</span> qiymatlar = <span class="js-builtin">Object</span>.<span class="js-function">values</span>(talaba);
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>Talaba obyektini yarating va ma'lumotlarini ko'rsating:</p>
+                        <div class="interactive-demo">
+                            <button onclick="showStudentInfo()" style="background: #f0db4f; color: #323330; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; width: 100%; margin-bottom: 15px;">
+                                Talaba ma'lumotlarini ko'rsatish
+                            </button>
+                            <div id="studentResult" style="padding: 15px; background: #f8f9fa; border-radius: 5px; font-family: 'Courier New', monospace;">
+                                Talaba obyekti: { ism: "Ali", yosh: 20, fakultet: "Dasturlash" }
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('js-8')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 9 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 9</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="js-9"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">DOM Manipulyatsiya</h3>
+                    <p class="lesson-description">
+                        HTML elementlarini JavaScript bilan boshqarish.
+                    </p>
+                    
+                    <div class="code-block" data-language="JavaScript">
+<span class="js-comment">// Elementlarni tanlash</span><br>
+<span class="js-keyword">let</span> element = <span class="js-builtin">document</span>.<span class="js-function">getElementById</span>(<span class="js-string">"myId"</span>);<br>
+<span class="js-keyword">let</span> elementlar = <span class="js-builtin">document</span>.<span class="js-function">querySelectorAll</span>(<span class="js-string">".myClass"</span>);<br><br>
+
+<span class="js-comment">// Kontentni o'zgartirish</span><br>
+element.<span class="js-property">innerHTML</span> = <span class="js-string">"&lt;strong&gt;Yangi matn&lt;/strong&gt;"</span>;<br>
+element.<span class="js-property">textContent</span> = <span class="js-string">"Faqat matn"</span>;<br><br>
+
+<span class="js-comment">// Style o'zgartirish</span><br>
+element.<span class="js-property">style</span>.<span class="js-property">color</span> = <span class="js-string">"red"</span>;<br>
+element.<span class="js-property">style</span>.<span class="js-property">backgroundColor</span> = <span class="js-string">"yellow"</span>;<br>
+element.<span class="js-property">style</span>.<span class="js-property">fontSize</span> = <span class="js-string">"20px"</span>;<br><br>
+
+<span class="js-comment">// Classlar bilan ishlash</span><br>
+element.<span class="js-property">classList</span>.<span class="js-function">add</span>(<span class="js-string">"yangi-class"</span>);<br>
+element.<span class="js-property">classList</span>.<span class="js-function">remove</span>(<span class="js-string">"eski-class"</span>);<br>
+element.<span class="js-property">classList</span>.<span class="js-function">toggle</span>(<span class="js-string">"faol"</span>);<br><br>
+
+<span class="js-comment">// Eventlar (hodisalar)</span><br>
+element.<span class="js-function">addEventListener</span>(<span class="js-string">"click"</span>, <span class="js-keyword">function</span>() {<br>
+&nbsp;&nbsp;<span class="js-builtin">alert</span>(<span class="js-string">"Element bosildi!"</span>);<br>
+});
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Amaliy Mashq</h4>
+                        <p>Elementning rangi va matnini o'zgartiring:</p>
+                        <div class="interactive-demo">
+                            <div id="domDemo" style="padding: 20px; background: #0984e3; color: white; border-radius: 10px; text-align: center; margin-bottom: 15px; transition: all 0.3s;">
+                                DOM Demo Element
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button onclick="changeDomColor()" style="flex: 1; background: #dc3545; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer;">
+                                    Rangni o'zgartirish
+                                </button>
+                                <button onclick="changeDomText()" style="flex: 1; background: #28a745; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer;">
+                                    Matnni o'zgartirish
+                                </button>
+                                <button onclick="resetDomDemo()" style="flex: 1; background: #6c757d; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer;">
+                                    Tiklash
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('js-9')">
+                        Darsni tugatish <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DARS 10 -->
+            <div class="lesson-card">
+                <div class="lesson-number">
+                    <span>Dars 10</span>
+                    <i class="fas fa-check-circle lesson-complete" data-lesson="js-10"></i>
+                </div>
+                <div class="lesson-content">
+                    <h3 class="lesson-title">To'liq Loyiha - To-Do List</h3>
+                    <p class="lesson-description">
+                        Barcha o'rganganlarimizni qo'llab, to'liq ishlaydigan dastur.
+                    </p>
+                    
+                    <div class="code-block" data-language="HTML">
+&lt;!DOCTYPE html&gt;<br>
+&lt;<span class="html-tag">html</span>&gt;<br>
+&lt;<span class="html-tag">head</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">title</span>&gt;To-Do List&lt;/<span class="html-tag">title</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">style</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="css-selector">body</span> { <span class="css-prop">font-family</span>: <span class="css-value">Arial</span>; }<br>
+&nbsp;&nbsp;&lt;/<span class="html-tag">style</span>&gt;<br>
+&lt;/<span class="html-tag">head</span>&gt;<br>
+&lt;<span class="html-tag">body</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">h1</span>&gt;To-Do List&lt;/<span class="html-tag">h1</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">input</span> <span class="html-attr">id</span>=<span class="html-value">"todoInput"</span> <span class="html-attr">type</span>=<span class="html-value">"text"</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">button</span> <span class="html-attr">onclick</span>=<span class="html-value">"addTodo()"</span>&gt;Qo'shish&lt;/<span class="html-tag">button</span>&gt;<br>
+&nbsp;&nbsp;&lt;<span class="html-tag">ul</span> <span class="html-attr">id</span>=<span class="html-value">"todoList"</span>&gt;&lt;/<span class="html-tag">ul</span>&gt;<br><br>
+&nbsp;&nbsp;&lt;<span class="html-tag">script</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="js-keyword">function</span> <span class="js-function">addTodo</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="js-keyword">let</span> input = <span class="js-builtin">document</span>.<span class="js-function">getElementById</span>(<span class="js-string">'todoInput'</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="js-keyword">let</span> task = input.<span class="js-property">value</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="js-keyword">if</span> (task) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="js-keyword">let</span> li = <span class="js-builtin">document</span>.<span class="js-function">createElement</span>(<span class="js-string">'li'</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;li.<span class="js-property">textContent</span> = task;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="js-builtin">document</span>.<span class="js-property">getElementById</span>(<span class="js-string">'todoList'</span>).<span class="js-function">appendChild</span>(li);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;input.<span class="js-property">value</span> = <span class="js-string">''</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&lt;/<span class="html-tag">script</span>&gt;<br>
+&lt;/<span class="html-tag">body</span>&gt;<br>
+&lt;/<span class="html-tag">html</span>&gt;
+                    </div>
+                    
+                    <div class="success-box">
+                        <strong>🎉 Tabriklaymiz!</strong> Siz JavaScript kursini muvaffaqiyatli yakunladingiz!
+                    </div>
+                    
+                    <div class="practice-area">
+                        <h4 class="practice-title"><i class="fas fa-pencil-alt"></i> Yakuniy Loyiha</h4>
+                        <p>To-Do List dasturini yarating va uni takomillashtiring.</p>
+                        <div class="interactive-demo">
+                            <div style="max-width: 500px; margin: 0 auto;">
+                                <h3 style="text-align: center; color: #0984e3;">📝 Mening Vazifalarim</h3>
+                                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                                    <input type="text" id="finalTodoInput" placeholder="Yangi vazifa..." style="flex: 1; padding: 10px; border: 2px solid #0984e3; border-radius: 5px;">
+                                    <button onclick="addFinalTodo()" style="background: #00b894; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">
+                                        Qo'shish
+                                    </button>
+                                </div>
+                                <ul id="finalTodoList" style="list-style: none; padding: 0; max-height: 300px; overflow-y: auto;">
+                                    <!-- Vazifalar bu yerda paydo bo'ladi -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="next-lesson-btn" onclick="completeLesson('js-10')">
+                        JavaScript kursini tugatish <i class="fas fa-trophy"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Veb Dasturlash Kursi</h3>
+                    <p>HTML, CSS va JavaScriptni bosqichma-bosqich o'rganing. Har bir dars amaliy mashqlar va testlar bilan.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kurslar</h3>
+                    <p style="color: #bbb;">HTML - 10 dars</p>
+                    <p style="color: #bbb;">CSS - 10 dars</p>
+                    <p style="color: #bbb;">JavaScript - 10 dars</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Yordam</h3>
+                    <p style="color: #bbb;">Savollaringiz bo'lsa:</p>
+                    <p style="color: #bbb;">Email: info@veb-kurs.uz</p>
+                    <p style="color: #bbb;">Telegram: @veb_kurs</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Veb Dasturlash Kursi. Barcha huquqlar himoyalangan.</p>
+                <p>Boshlang'ich va o'rta darajadagi dasturchilar uchun.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== UMUMIY FUNKSIYALAR ====================
+        
+        // Kurslar o'rtasida o'tish
+        document.querySelectorAll('.course-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Barcha tugmalardan active classini olib tashlash
+                document.querySelectorAll('.course-btn').forEach(b => {
+                    b.classList.remove('active');
+                });
+                
+                // Bosilgan tugmaga active classini qo'shish
+                this.classList.add('active');
+                
+                // Barcha kurslarni yashirish
+                document.querySelectorAll('.course-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Tanlangan kursni ko'rsatish
+                const courseId = this.getAttribute('data-course') + '-course';
+                document.getElementById(courseId).classList.add('active');
+                
+                // Kartalarni animatsiya qilish
+                animateLessonCards();
+            });
+        });
+        
+        // Dars kartalarini animatsiya qilish
+        function animateLessonCards() {
+            const cards = document.querySelectorAll('.lesson-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+        
+        // Dastlabki animatsiya
+        setTimeout(animateLessonCards, 500);
+        
+        // ==================== PROGRESS TRACKING ====================
+        
+        let completedLessons = JSON.parse(localStorage.getItem('completedLessons')) || [];
+        const totalLessons = 30; // 10 HTML + 10 CSS + 10 JavaScript
+        
+        // Darsni tugatish
+        function completeLesson(lessonId) {
+            if (!completedLessons.includes(lessonId)) {
+                completedLessons.push(lessonId);
+                localStorage.setItem('completedLessons', JSON.stringify(completedLessons));
+                
+                // Check ikonchasini yangilash
+                const checkIcon = document.querySelector(`[data-lesson="${lessonId}"]`);
+                if (checkIcon) {
+                    checkIcon.style.color = '#00b894';
+                }
+                
+                // Progressni yangilash
+                updateProgress();
+                
+                // Keyingi darsga o'tish (agar mavjud bo'lsa)
+                setTimeout(() => {
+                    alert('Dars muvaffaqiyatli yakunlandi! 🎉');
+                }, 300);
+            }
+        }
+        
+        // Progressni yangilash
+        function updateProgress() {
+            const progress = (completedLessons.length / totalLessons) * 100;
+            document.getElementById('progressPercent').textContent = `${Math.round(progress)}%`;
+            document.getElementById('progressFill').style.width = `${progress}%`;
+            
+            // Tugatilgan darslarni belgilash
+            completedLessons.forEach(lessonId => {
+                const checkIcon = document.querySelector(`[data-lesson="${lessonId}"]`);
+                if (checkIcon) {
+                    checkIcon.style.color = '#00b894';
+                }
+            });
+        }
+        
+        // Sayt yuklanganda progressni yangilash
+        updateProgress();
+        
+        // ==================== TEST FUNKSIYALARI ====================
+        
+        function checkAnswer(element, type) {
+            // Barcha variantlardan oldingi javoblarni tozalash
+            element.parentElement.querySelectorAll('.quiz-option').forEach(option => {
+                option.classList.remove('correct', 'wrong');
+            });
+            
+            // Tanlangan variantga class qo'shish
+            element.classList.add(type);
+            
+            // Keyingi darsga o'tish uchun tugma yaratish
+            setTimeout(() => {
+                if (type === 'correct') {
+                    alert('Toʻgʻri javob! ✅');
+                } else {
+                    alert('Notoʻgʻri javob. Qaytadan urinib koʻring.');
+                }
+            }, 300);
+        }
+        
+        // ==================== AMALIY MASHQLAR ====================
+        
+        // JavaScript dars 3 - Yig'indi hisoblash
+        function calculateSum() {
+            const num1 = parseFloat(document.getElementById('num1').value) || 0;
+            const num2 = parseFloat(document.getElementById('num2').value) || 0;
+            const sum = num1 + num2;
+            document.getElementById('sumResult').textContent = `${num1} + ${num2} = ${sum}`;
+            document.getElementById('sumResult').style.animation = 'pulse 0.5s';
+        }
+        
+        // JavaScript dars 4 - Yosh tekshirish
+        function checkAgeCondition() {
+            const age = parseInt(document.getElementById('ageCheck').value) || 0;
+            let result;
+            
+            if (age >= 18) {
+                result = `✅ Siz ${age} yoshdasiz - katta odamsiz!`;
+            } else if (age > 0) {
+                result = `👶 Siz ${age} yoshdasiz - hali yoshsiz.`;
+            } else {
+                result = `❌ Noto'g'ri yosh kiritdingiz.`;
+            }
+            
+            document.getElementById('ageResult').textContent = result;
+            document.getElementById('ageResult').style.animation = 'slideInLeft 0.5s';
+        }
+        
+        // JavaScript dars 5 - Tsikl demo
+        function runLoopDemo() {
+            const output = document.getElementById('loopResult');
+            output.innerHTML = '';
+            
+            for (let i = 1; i <= 10; i++) {
+                output.innerHTML += `Sikl ${i}<br>`;
+            }
+            
+            output.style.animation = 'fadeIn 0.5s';
+        }
+        
+        // JavaScript dars 6 - Matnni katta harflarga o'tkazish
+        function convertToUppercase() {
+            const text = document.getElementById('textInput').value;
+            const uppercase = text.toUpperCase();
+            document.getElementById('textResult').textContent = uppercase;
+            document.getElementById('textResult').style.animation = 'pulse 0.5s';
+        }
+        
+        // JavaScript dars 7 - Juft sonlarni topish
+        function findEvenNumbers() {
+            const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+            const evenNumbers = numbers.filter(num => num % 2 === 0);
+            document.getElementById('evenResult').textContent = `Juft sonlar: ${evenNumbers.join(', ')}`;
+            document.getElementById('evenResult').style.animation = 'slideInRight 0.5s';
+        }
+        
+        // JavaScript dars 8 - Talaba ma'lumotlari
+        function showStudentInfo() {
+            const student = {
+                ism: "Ali",
+                yosh: 20,
+                fakultet: "Dasturlash",
+                shahar: "Toshkent",
+                malumot: function() {
+                    return `${this.ism}, ${this.yosh} yosh, ${this.fakultet} fakulteti`;
+                }
+            };
+            
+            document.getElementById('studentResult').innerHTML = `
+                <strong>Talaba ma'lumotlari:</strong><br>
+                Ism: ${student.ism}<br>
+                Yosh: ${student.yosh}<br>
+                Fakultet: ${student.fakultet}<br>
+                Shahar: ${student.shahar}<br><br>
+                ${student.malumot()}
+            `;
+        }
+        
+        // JavaScript dars 9 - DOM manipulatsiya
+        function changeDomColor() {
+            const colors = ['#dc3545', '#28a745', '#0984e3', '#ffc107', '#6c757d'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            const element = document.getElementById('domDemo');
+            element.style.background = randomColor;
+            element.style.transform = 'scale(1.05)';
+            setTimeout(() => element.style.transform = 'scale(1)', 300);
+        }
+        
+        function changeDomText() {
+            const texts = ['DOM bilan ishlash', 'JavaScript kuchi', 'Element o\'zgartirildi', 'Interaktiv veb'];
+            const randomText = texts[Math.floor(Math.random() * texts.length)];
+            const element = document.getElementById('domDemo');
+            element.textContent = randomText;
+            element.style.animation = 'pulse 0.5s';
+        }
+        
+        function resetDomDemo() {
+            const element = document.getElementById('domDemo');
+            element.style.background = '#0984e3';
+            element.textContent = 'DOM Demo Element';
+            element.style.transform = '';
+            element.style.animation = '';
+        }
+        
+        // CSS dars 8 - Transform demo
+        function demoTransform() {
+            const button = event.target;
+            button.style.transform = 'scale(1.1) rotate(5deg)';
+            button.style.background = '#00b894';
+            
+            setTimeout(() => {
+                button.style.transform = 'scale(1) rotate(0deg)';
+                button.style.background = '#0984e3';
+            }, 300);
+        }
+        
+        // CSS dars 9 - Animatsiya demo
+        function startCssAnimation() {
+            const element = document.getElementById('animationDemo');
+            element.style.animation = 'bounce 2s ease-in-out infinite';
+            
+            setTimeout(() => {
+                element.style.animation = '';
+            }, 5000);
+        }
+        
+        // JavaScript dars 10 - Yakuniy To-Do List
+        let todos = [];
+        
+        function addFinalTodo() {
+            const input = document.getElementById('finalTodoInput');
+            const task = input.value.trim();
+            
+            if (task) {
+                todos.push(task);
+                
+                const li = document.createElement('li');
+                li.style.cssText = `
+                    padding: 10px;
+                    margin: 5px 0;
+                    background: white;
+                    border-radius: 5px;
+                    border-left: 4px solid #00b894;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    animation: slideInLeft 0.3s;
+                `;
+                
+                li.innerHTML = `
+                    <span>${task}</span>
+                    <button onclick="removeTodo(this)" style="
+                        background: #dc3545;
+                        color: white;
+                        border: none;
+                        border-radius: 3px;
+                        padding: 5px 10px;
+                        cursor: pointer;
+                        font-size: 12px;
+                    ">O'chirish</button>
+                `;
+                
+                document.getElementById('finalTodoList').appendChild(li);
+                input.value = '';
+                input.focus();
+            }
+        }
+        
+        function removeTodo(button) {
+            const li = button.parentElement;
+            li.style.animation = 'slideOut 0.3s forwards';
+            setTimeout(() => {
+                li.remove();
+            }, 300);
+        }
+        
+        // CSS uchun slideOut animatsiyasi qo'shish
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            
+            @keyframes slideInLeft {
+                from { transform: translateX(-50px); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Enter bosilganda To-Do qo'shish
+        document.getElementById('finalTodoInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addFinalTodo();
+            }
+        });
+        
+        // ==================== SAYT YUKLANGANDA ====================
+        
+        window.addEventListener('load', function() {
+            // Typewriter efekti
+            const typewriter = document.querySelector('.typewriter-text');
+            if (typewriter) {
+                typewriter.style.animation = 'none';
+                setTimeout(() => {
+                    typewriter.style.animation = 'typewriter 3s steps(30) 1s 1 normal both, blink 0.75s step-end infinite';
+                }, 100);
+            }
+            
+            // Dars kartalariga hover effekti
+            document.querySelectorAll('.lesson-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
